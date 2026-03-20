@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-danger: var(--danger);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #050505;
+  --foreground: #f0f0f0;
+  --surface: #101010;
+  --surface-2: #1a1a1a;
+  --danger: #c41e3a;
+  --accent: #00e5a0;
+  --muted: #6b7280;
+  --border: rgba(255,255,255,0.07);
+}
+
+[data-theme="light"] {
+  --background: #f5f5f0;
+  --foreground: #0a0a0a;
+  --surface: #e8e8e3;
+  --surface-2: #d8d8d3;
+  --danger: #b01530;
+  --accent: #00a870;
+  --muted: #555;
+  --border: rgba(0,0,0,0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  overflow-x: hidden;
 }
+
+::selection {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--danger); border-radius: 2px; }
+
+/* Noise overlay for texture */
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-1%, -2%); }
+  20% { transform: translate(1%, 2%); }
+  30% { transform: translate(-2%, 1%); }
+  40% { transform: translate(2%, -1%); }
+  50% { transform: translate(-1%, 2%); }
+  60% { transform: translate(1%, -2%); }
+  70% { transform: translate(2%, 1%); }
+  80% { transform: translate(-2%, -1%); }
+  90% { transform: translate(1%, 1%); }
+}
+
+/* Hero grid lines */
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.07; }
+}
+
+/* Danger pulse */
+@keyframes danger-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 30, 58, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(196, 30, 58, 0); }
+}
+
+/* Scan line */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Blink cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Floating particles */
+@keyframes float-up {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-80px) translateX(20px); opacity: 0; }
+}
+
+/* Grid line animation */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-pulse 4s ease-in-out infinite;
+}
+
+/* Glitch effect */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); transform: translateX(-2px); }
+  20% { clip-path: inset(30% 0 60% 0); transform: translateX(2px); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translateX(-1px); }
+  60% { clip-path: inset(70% 0 10% 0); transform: translateX(1px); }
+  80% { clip-path: inset(10% 0 80% 0); transform: translateX(-2px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(80% 0 5% 0); transform: translateX(2px); }
+  20% { clip-path: inset(20% 0 70% 0); transform: translateX(-2px); }
+  40% { clip-path: inset(60% 0 20% 0); transform: translateX(1px); }
+  60% { clip-path: inset(10% 0 85% 0); transform: translateX(-1px); }
+  80% { clip-path: inset(40% 0 50% 0); transform: translateX(2px); }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.glitch-text:hover::before {
+  animation: glitch-1 0.3s steps(2) forwards;
+  color: var(--danger);
+  opacity: 0.8;
+}
+
+.glitch-text:hover::after {
+  animation: glitch-2 0.3s steps(2) forwards;
+  color: var(--accent);
+  opacity: 0.6;
+}
+
